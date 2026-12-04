@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replica to Paste</title>
+  <meta name="description" content="Turn Pokémon Champions team replica screenshots into a Pokémon Showdown paste, checked against Showdown's own stat calculation.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+  <header class="top">
+    <h1>Replica to Paste</h1>
+  </header>
+
+  <main class="layout">
+   <div class="left-col">
+    <section class="inputs" aria-label="Screenshots">
+      <label class="drop" id="drop-moves" data-kind="moves">
+        <input type="file" accept="image/*" multiple hidden>
+        <span class="drop-title">1. “Moves &amp; More” screen <b>required</b></span>
+        <button type="button" class="clear" aria-label="Remove this screenshot" hidden>×</button>
+        <span class="drop-hint">Drop, click, or paste (Ctrl/⌘+V)</span>
+        <img alt="" hidden>
+      </label>
+      <label class="drop" id="drop-stats" data-kind="stats">
+        <input type="file" accept="image/*" multiple hidden>
+        <span class="drop-title">2. “Stats” screen <i>optional</i></span>
+        <button type="button" class="clear" aria-label="Remove this screenshot" hidden>×</button>
+        <img alt="" hidden>
+      </label>
+    </section>
+    <div class="paste-row">
+      <button type="button" id="paste-btn" class="btn-cyan">Paste image from clipboard</button>
+      <label class="lang-pick">Language
+        <select id="lang" aria-label="Screenshot language"><option value="auto">Auto-detect</option></select>
+      </label>
+      <form id="link-form" class="link-form">
+        <input id="link" type="url" placeholder="…or an image link (https://…)" aria-label="Image link">
+        <button type="submit" class="btn-green">Load</button>
+      </form>
+      <p class="tip">Or press Ctrl/⌘+V anywhere on the page (an image or a link). You can drop or paste both screenshots at once. Each one is sorted into the right slot by itself.</p>
+    </div>
+
+    <div class="status" id="status" hidden>
+      <div class="bar"><div class="fill" id="progress"></div></div>
+      <span id="status-text"></span>
+    </div>
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="check-col" id="results" hidden>
+      <h2>Check against the screenshots</h2>
+      <div id="cards"></div>
+    </section>
+   </div>
+
+   <aside class="paste-col">
+     <div class="paste-head">
+       <h2>Showdown paste</h2>
+       <label class="toggle">
+         <input type="checkbox" id="nick-toggle" checked>
+         <span class="switch" aria-hidden="true"></span>
+         Nicknames
+       </label>
+       <button type="button" id="copy" class="btn-purple">Copy</button>
+     </div>
+     <textarea id="paste" spellcheck="false" aria-label="Showdown paste" placeholder="Your Showdown paste shows here after you add a screenshot."></textarea>
+     <p class="tip">You can edit the paste. The checks run again as you type.</p>
+   </aside>
+  </main>
+
+  <footer>
+    Text recognition by <a href="https://github.com/naptha/tesseract.js">Tesseract.js</a>.
+    Pokémon data, paste parsing and stat formulas come from <a href="https://github.com/smogon/pokemon-showdown-client">Pokémon Showdown</a> (loaded live from play.pokemonshowdown.com).
+    Pokémon is © Nintendo / Game Freak / The Pokémon Company. This is a fan tool.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <!-- Bump "v" on every release so browsers never mix old and new modules. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "./js/app.js": "./js/app.js?v=22",
+      "./js/layout.js": "./js/layout.js?v=22",
+      "./js/extract.js": "./js/extract.js?v=22",
+      "./js/showdown.js": "./js/showdown.js?v=22",
+      "./js/team.js": "./js/team.js?v=22",
+      "./js/lang.js": "./js/lang.js?v=22"
+    }
+  }
+  </script>
+  <script type="module">import './js/app.js';</script>
+</body>
+</html>
